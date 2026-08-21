@@ -851,7 +851,7 @@ with DAG(
     default_args=default_args,
     start_date=pendulum.datetime(2025, 12, 20),
     schedule=[TFS_IN_DATASET],
-    tags=['DataLab', 'import', 'tfs', 'CI02420667', 'pkap', 'exchange'],
+    tags=['DataLab', 'import', 'TFS', 'CI02420667', 'PKAP', 'exchange'],
     catchup=False,
     is_paused_upon_creation=True,
     render_template_as_native_obj=True,
