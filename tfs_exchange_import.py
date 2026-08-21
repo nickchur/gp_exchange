@@ -639,7 +639,7 @@ def do_branch(**context):
                 , min(_gp_key) min_key, max(_gp_key) max_key, count(distinct _gp_key) cnt_key
             from {CH_BD}.gp_ue_exchange a final
             join (
-                select b.wf_name wf, max(JSONExtractString(b._gp_data, 'wf_key')) as max
+                select b.wf_name wf, max(toInt64OrZero(JSONExtractString(b._gp_data, 'wf_key'))) as max
                 from {CH_BD}.gp__exchange_log b
                 join (
                     select c.wf_name, max(c._gp_ts) max_ts
@@ -650,7 +650,7 @@ def do_branch(**context):
                 where b.wf_type = 'IN_log'
                 group by 1
             ) b on a._gp_name = b.wf 
-            where a._gp_id > b.max::int
+            where a._gp_id > b.max
             group by 1
         ) a
         order by _gp_name asc
